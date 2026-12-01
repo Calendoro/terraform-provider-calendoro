@@ -37,7 +37,7 @@ func (p *calendoroProvider) Metadata(_ context.Context, _ provider.MetadataReque
 func (p *calendoroProvider) Schema(_ context.Context, _ provider.SchemaRequest, resp *provider.SchemaResponse) {
 	resp.Schema = pschema.Schema{Attributes: map[string]pschema.Attribute{
 		"api_key":  pschema.StringAttribute{Optional: true, Sensitive: true, Description: "API key. Defaults to CALENDORO_API_KEY. An OAuth access token also works."},
-		"base_url": pschema.StringAttribute{Optional: true, Description: "API URL. Defaults to CALENDORO_BASE_URL, then https://api.calendoro.app."},
+		"base_url": pschema.StringAttribute{Optional: true, Description: "API URL. Defaults to CALENDORO_BASE_URL, then https://api.calendoro.com."},
 	}}
 }
 

@@ -35,6 +35,8 @@ var Resources = []ResourceDef{
 			{Name: "recurrence_json", Wire: "recurrence", Kind: KindJSON, Required: false, ForceNew: false, Doc: " JSON text; use jsonencode()."},
 			{Name: "round_robin_json", Wire: "roundRobin", Kind: KindJSON, Required: false, ForceNew: false, Doc: " JSON text; use jsonencode()."},
 			{Name: "settings_json", Wire: "settings", Kind: KindJSON, Required: false, ForceNew: false, Doc: " JSON text; use jsonencode()."},
+			{Name: "external_id", Wire: "externalId", Kind: KindString, Required: false, ForceNew: false, Doc: "Your own id for this event type, unique per organization."},
+			{Name: "metadata_json", Wire: "metadata", Kind: KindJSON, Required: false, ForceNew: false, Doc: " JSON text; use jsonencode()."},
 		},
 	},
 	{
@@ -53,8 +55,10 @@ var Resources = []ResourceDef{
 			{Name: "payload_template", Wire: "payloadTemplate", Kind: KindString, Required: false, ForceNew: false, Doc: "Custom JSON body with {{placeholders}} inside strings; null sends the standard envelope."},
 			{Name: "custom_headers_json", Wire: "customHeaders", Kind: KindJSON, Required: false, ForceNew: false, Doc: "Extra request headers, stored encrypted and never returned. JSON text; use jsonencode()."},
 			{Name: "version", Wire: "version", Kind: KindString, Required: false, ForceNew: false, Doc: "Payload version."},
+			{Name: "payload_format", Wire: "payloadFormat", Kind: KindString, Required: false, ForceNew: false, Doc: "Body format: `calendoro`, `calendly_v2` or `calcom_v2`."},
 			{Name: "user_ids_json", Wire: "userIds", Kind: KindJSON, Required: false, ForceNew: false, Doc: "Scope to these users; empty with empty teamIds means the whole organization. JSON text; use jsonencode()."},
 			{Name: "team_ids_json", Wire: "teamIds", Kind: KindJSON, Required: false, ForceNew: false, Doc: "Scope to members of these teams. JSON text; use jsonencode()."},
+			{Name: "starting_soon_offsets_minutes_json", Wire: "startingSoonOffsetsMinutes", Kind: KindJSON, Required: false, ForceNew: false, Doc: "Up to 5 distinct offsets, 5 to 10080 minutes, for booking.starting_soon. JSON text; use jsonencode()."},
 		},
 	},
 	{
